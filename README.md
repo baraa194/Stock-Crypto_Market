@@ -1,8 +1,11 @@
 # 📈 Stock-Crypto Market Platform
+[![Backend CI](https://github.com/baraa194/Stock-Crypto_Market/actions/workflows/ci.yml/badge.svg)](https://github.com/baraa194/Stock-Crypto_Market/actions/workflows/ci.yml)
 
 A full-stack simulation trading platform built with **Spring Boot** and **Angular** that simulates a real-time **stock and cryptocurrency market**. 
 
 Users can securely authenticate, execute real-time trades, set conditional orders (Take Profit / Stop Loss), monitor their detailed financial history via a transaction ledger, and analyze portfolio performance through dynamic real-time analytics.
+
+The platform emphasizes financial data integrity, concurrency control, and transactional consistency through database-level locking, automated integration testing, and continuous integration pipelines.
 
 ---
 
@@ -23,6 +26,15 @@ Users can securely authenticate, execute real-time trades, set conditional order
 * **PostgreSQL / MySQL**
 * **Scheduled Tasks & Event Listeners**
 * **JUnit 5 & Mockito**
+
+ ### Testing & DevOps
+
+- JUnit 5 & Mockito
+- Spring Boot Test
+- Testcontainers (PostgreSQL)
+- Docker
+- Maven Surefire & Failsafe
+- GitHub Actions (CI)
 
 ---
 
@@ -99,14 +111,63 @@ Users can securely authenticate, execute real-time trades, set conditional order
 
 
 ---
+## Concurrency & Transaction Management
+
+The platform implements database-level concurrency control to protect critical financial operations.
+
+- **Pessimistic Locking:** Protects orders, wallets, and portfolio items from conflicting concurrent updates.
+- **Duplicate Execution Prevention:** Ensures that concurrent attempts to execute the same pending order result in a single execution.
+- **Wallet Reservation:** Separates available and reserved balances to prevent overspending.
+- **Asset Reservation:** Protects reserved holdings against concurrent sell operations.
+- **Transaction Atomicity:** Ensures related financial database changes are committed or rolled back together.
+- **Persistence Context Consistency:** Uses explicit entity refreshing to prevent stale-state decisions.
+- **Database Constraints:** Prevent duplicate portfolio items.
+- **Lock Ordering:** Reduces the risk of database deadlocks.
 
 ## ⚡ Performance & Architecture
+
 
 * **Redis Caching**: Caching active asset market prices to minimize database load and optimize response latency.
 * **Clean Layered Architecture**: Strict separation of concerns (`Controller` → `Service` → `Repository`).
 * **Centralized Error Handling**: Custom global exception handlers delivering clear and consistent API responses.
-* **Unit Testing**: Service layer business logic and repository queries fully tested using **JUnit 5** and **Mockito**.
 
+## Testing & Quality Assurance
+
+The project includes unit tests and 10 integration test scenarios, resulting in 12 integration test executions.
+
+Integration tests use a real PostgreSQL database through Testcontainers.
+
+| Test Scenario | Objective |
+|---|---|
+| Concurrent order execution (2, 10, 100 tasks) | Prevent duplicate execution |
+| Concurrent buy order reservations | Prevent overspending |
+| Order execution vs. cancellation | Maintain order state consistency |
+| Transaction rollback | Prevent partial financial updates |
+| Concurrent buy trades | Prevent lost updates |
+| Concurrent sell trades | Prevent overselling |
+| Concurrent buy and sell trades | Maintain data consistency |
+| Concurrent first-time purchases | Prevent duplicate portfolio items |
+| Buy order vs. market buy | Protect reserved funds |
+| Sell order vs. market sell | Protect reserved assets |
+
+For detailed test scenarios, concurrency mechanisms, and testing strategy, see the [Testing Documentation](docs/TESTING.md).
+
+## Continuous Integration
+
+The backend uses GitHub Actions to automatically build and test the application on every push and pull request targeting the main branch.
+
+### CI Pipeline
+
+1. Checkout source code.
+2. Configure Java and Maven dependency caching.
+3. Compile the application.
+4. Execute unit tests.
+5. Execute PostgreSQL integration tests using Testcontainers.
+6. Validate the build.
+
+The pipeline runs the following Maven command:
+
+`mvn -B clean verify`
 ---
 
 ⭐ Feel free to explore, star the repository, or contribute!
