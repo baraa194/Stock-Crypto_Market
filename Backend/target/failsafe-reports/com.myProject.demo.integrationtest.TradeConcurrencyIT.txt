@@ -1,4 +1,0 @@
--------------------------------------------------------------------------------
-Test set: com.myProject.demo.integrationtest.TradeConcurrencyIT
--------------------------------------------------------------------------------
-Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.876 s -- in com.myProject.demo.integrationtest.TradeConcurrencyIT
