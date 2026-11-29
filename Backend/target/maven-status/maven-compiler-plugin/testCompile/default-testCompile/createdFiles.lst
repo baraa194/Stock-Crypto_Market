@@ -1,0 +1,9 @@
+com\myProject\demo\BaseIntegrationTest.class
+com\myProject\demo\unittest\Services\AssetServiceTest.class
+com\myProject\demo\unittest\Services\TradeServiceTest.class
+com\myProject\demo\unittest\Services\WalletServiceTest.class
+com\myProject\demo\integrationtest\OrderExecutionConcurrencyIT.class
+com\myProject\demo\TestDataFactory.class
+com\myProject\demo\integrationtest\TradeConcurrencyIT.class
+com\myProject\demo\unittest\Services\UserServiceTest.class
+com\myProject\demo\unittest\Services\AssetPriceServiceTest.class
