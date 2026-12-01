@@ -1,6 +1,5 @@
 # 📈 Stock-Crypto Market Platform
-[![Backend CI](https://github.com/baraa194/Stock-Crypto_Market/actions/workflows/ci.yml/badge.svg)](https://github.com/baraa194/Stock-Crypto_Market/actions/workflows/ci.yml)
-
+[![Backend CI](https://github.com/baraa194/Stock-Crypto_Market/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/baraa194/Stock-Crypto_Market/actions/workflows/ci.yml)
 A full-stack simulation trading platform built with **Spring Boot** and **Angular** that simulates a real-time **stock and cryptocurrency market**. 
 
 Users can securely authenticate, execute real-time trades, set conditional orders (Take Profit / Stop Loss), monitor their detailed financial history via a transaction ledger, and analyze portfolio performance through dynamic real-time analytics.
