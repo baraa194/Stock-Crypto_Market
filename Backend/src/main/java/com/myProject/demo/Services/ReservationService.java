@@ -63,6 +63,10 @@ public class ReservationService {
                         .orElseThrow(() ->
                                 new RuntimeException("Asset not found in portfolio")
                         );
+        entityManager.refresh(
+                portfolioItem,
+                LockModeType.PESSIMISTIC_WRITE
+        );
         if (portfolioItem.getReservedQuantity() == null) {
             portfolioItem.setReservedQuantity(BigDecimal.ZERO);
         }
